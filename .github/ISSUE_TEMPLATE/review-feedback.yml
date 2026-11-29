@@ -1,0 +1,30 @@
+name: Improve a design-review recommendation
+description: Advice is inaccurate, too generic, or misses the task or platform.
+title: "[Review feedback] "
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: Task and audience
+      description: What should the person accomplish?
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Screen description and selected task type
+      description: Include only information you can share publicly.
+    validations:
+      required: true
+  - type: textarea
+    id: advice
+    attributes:
+      label: Which recommendation needs to change, and why?
+      description: Distinguish a reported detail from something verified in the actual screen.
+    validations:
+      required: true
+  - type: textarea
+    id: alternative
+    attributes:
+      label: Better guidance or supporting reference
+      description: Optional. Explain what should be preserved or checked instead.

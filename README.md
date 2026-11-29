@@ -1,10 +1,24 @@
+![Folklore: a field guide to interfaces](docs/assets/folklore.svg)
+
 # Folklore
 
 A field guide to interfaces. Describe an element or visual style, learn its name and parts, and take a useful brief into your coding agent.
 
-**Website:** https://parthawe.github.io/folklore-ui
+[Try the specimen desk](https://parthawe.github.io/folklore-ui/) · [Review a design](https://parthawe.github.io/folklore-ui/review/) · [Get the skills](https://parthawe.github.io/folklore-ui/install/) · [Join the conversation](https://github.com/Parthawe/folklore-community/discussions)
 
 The initial catalog contains 20 web elements, 10 macOS elements, and 10 visual styles. The site and offline Codex skill are generated from one content source. No API key, database, or model service is required.
+
+## Try it in a minute
+
+Search **“dark layer behind popup”** on the specimen desk. Select **Scrim**, then click **Dim layer**, **Blur**, or **Dismiss area** in Anatomy to see what each part does.
+
+For a design review, describe the user’s task and screen. The local planner suggests changes and checks, with a brief to take into Codex alongside the real project. It matches English descriptions; it does not inspect screenshots or detect AI authorship.
+
+## Questions, ideas, and contributions
+
+Use the [community repo](https://github.com/Parthawe/folklore-community) for questions, design conversations, and examples. You can describe a pattern without knowing its name.
+
+Report bugs, propose catalog entries, and suggest corrections through the [issue forms](https://github.com/Parthawe/folklore-ui/issues/new/choose). Code, catalog, and skill changes belong in this repository. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the file map, quality checks, and pull-request guidance.
 
 ## Develop
 
@@ -58,7 +72,7 @@ Commands print JSON. Search scores rank candidates and are not confidence percen
 
 ## Contribute an entry
 
-Edit `content/catalog.mjs`, add a corresponding specimen in `src/components/Specimen.astro`, and register its anatomy targets in `src/scripts/app.ts`. Each entry requires original writing, stable ID, informal search phrases, relevant source links, meaningful behavior and debug notes, and valid related-entry IDs. API mappings must be attached to a platform or framework. Style terminology must be labeled accurately.
+Start with the [pattern-proposal form](https://github.com/Parthawe/folklore-ui/issues/new?template=pattern.yml) and [contributing guide](CONTRIBUTING.md). Edit `content/catalog.mjs`, add a corresponding specimen in `src/components/Specimen.astro`, and register its anatomy targets in `src/scripts/app.ts`. Each entry requires original writing, stable ID, informal search phrases, relevant source links, meaningful behavior and debug notes, and valid related-entry IDs. API mappings must be attached to a platform or framework. Style terminology must be labeled accurately.
 
 Run validation, tests, type checks, release packaging, and the build. Test the main interaction by mouse and keyboard at desktop and mobile sizes. Browser macOS specimens are simulations; native API behavior requires native testing in the consuming project.
 
@@ -70,7 +84,7 @@ GitHub Pages hosts the website at `https://parthawe.github.io/folklore-ui/`. Ast
 
 Search runs locally. Bookmarks and theme preferences use browser localStorage. Queries appear in shareable URLs. There is no application telemetry, tracking, account system, or screenshot upload. Provider infrastructure may log ordinary network requests. The skill contains no network calls.
 
-Original work is MIT licensed. Source Sans 3 is SIL OFL 1.1. See LICENSE and THIRD_PARTY_NOTICES.md. External documentation remains under its authors' licenses.
+Original work is [MIT licensed](LICENSE). Bundled fonts, including Figtree, retain their SIL OFL 1.1 notices. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). External documentation remains under its authors' licenses.
 
 ## Screen design audit
 

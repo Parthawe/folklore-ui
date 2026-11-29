@@ -1,0 +1,42 @@
+name: Report a bug
+description: Something in the website, specimen, or skill is not working.
+title: "[Bug] "
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where does it happen?
+      options:
+        - Search or catalog
+        - Specimen or anatomy
+        - Design review
+        - Codex skill or plugin
+        - Installation or download
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the page, query, entry, or command involved. Use sample data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, device, viewport, or skill version
+      placeholder: Chrome, macOS, 1280×720; or Folklore 1.2.1 with Node.js 22
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshot, error message, or small example
+      description: Optional. Remove private information before posting publicly.

@@ -1,0 +1,42 @@
+name: Propose a pattern or style
+description: Suggest a missing entry, distinction, or source-backed correction.
+title: "[Pattern] "
+body:
+  - type: input
+    id: description
+    attributes:
+      label: Name or informal description
+      placeholder: The little panel attached to a button
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: What task does it support, and how does it behave?
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform or category
+      options:
+        - Web element
+        - macOS element
+        - Visual style
+        - Other or unsure
+    validations:
+      required: true
+  - type: textarea
+    id: distinction
+    attributes:
+      label: How is it different from an existing entry?
+      description: Include related patterns or search phrases if useful.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Documentation or examples
+      description: Primary documentation is preferred. Say when terminology is informal.
+    validations:
+      required: true
