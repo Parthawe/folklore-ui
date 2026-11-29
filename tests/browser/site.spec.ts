@@ -5,6 +5,7 @@ import {catalog,entryPath} from '../../content/catalog.mjs';
 
 test('desk search, platform filter, anatomy, and no-match recovery',async({page})=>{
  await page.goto('/folklore-ui/');await expect(page.locator('[data-desk-entry]:visible')).toHaveCount(30);
+ await page.getByRole('searchbox').press('ArrowDown');await expect(page.locator('[data-desk-entry="accordion"]')).toBeFocused();await page.keyboard.press('ArrowDown');await expect(page.locator('[data-desk-entry="sheet"]')).toBeFocused();await page.keyboard.press('Escape');await expect(page.getByRole('searchbox')).toBeFocused();
  await page.getByLabel('Platform',{exact:true}).selectOption('macos');await expect(page.locator('[data-desk-entry]:visible')).toHaveCount(10);
  await page.getByLabel('Platform',{exact:true}).selectOption('all');await page.getByRole('searchbox').fill('dark layer behind popup');await expect(page.locator('[data-desk-name]')).toHaveText('Scrim');await expect(page).toHaveURL(/entry=scrim/);await expect(page.frameLocator('#desk-frame').locator('.overlay-card')).toBeVisible();await expect(page.getByRole('searchbox')).toBeFocused();
  await page.locator('[data-desk-part="1"]').click();await expect(page.locator('[data-desk-readout]')).toContainText('Blur');await expect(page.frameLocator('#desk-frame').locator('.specimen')).toHaveAttribute('data-inspect','1');
@@ -95,6 +96,7 @@ test('task-aware review changes with context, exports, and keeps evidence honest
  await expect(page.locator('[data-review-lens]')).toHaveText('Complete a task');
  await expect(page.getByText('Evidence that has not been earned',{exact:true})).toBeVisible();
  await expect(page.locator('[data-review-limits]')).toContainText('has not inspected a screen');
+ await page.getByRole('button',{name:'Copy this finding',exact:true}).first().click();await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toContain('### Check whether the layout serves the task');expect(await page.evaluate(()=>navigator.clipboard.readText())).not.toContain('### Evidence that has not been earned');
  await page.getByRole('button',{name:'Data dashboard',exact:true}).click();
  await expect(page.locator('[data-review-lens]')).toHaveText('Compare information');
  await page.getByRole('tab',{name:'Task checks',exact:true}).click();
@@ -108,6 +110,7 @@ test('task-aware review changes with context, exports, and keeps evidence honest
  await page.getByLabel('Task type',{exact:true}).selectOption('explore');await page.getByRole('button',{name:'Build my review',exact:false}).click();await expect(page.locator('[data-review-lens]')).toHaveText('Explore creative work');await page.getByLabel('Task type',{exact:true}).selectOption('auto');
  await page.getByLabel('What should someone accomplish?',{exact:true}).fill('Help a reader understand a project’s research.');await expect(page.locator('#review-task-help')).not.toContainText('example is loaded');
  await expect(page.getByRole('button',{name:'Copy Codex brief',exact:true})).toBeDisabled();
+ await expect(page.getByRole('button',{name:'Copy this finding',exact:true}).first()).toBeDisabled();
  await page.getByLabel('What is on the screen?',{exact:true}).fill('No gradients or fake testimonials. Clear headings and useful links.');
  await page.getByRole('button',{name:'Build my review',exact:false}).click();
  await expect(page.locator('[data-review-lens]')).toHaveText('Understand content');
@@ -127,7 +130,7 @@ test('review pages fit desktop and phone, remain accessible, and recover from cl
    const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();findings.push(...axe.violations.map(v=>({path,width:size.width,id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));
   }
  }
- await page.goto('/folklore-ui/review/');await page.getByRole('button',{name:'Switch color theme',exact:true}).click();await expect(page.locator('html')).toHaveAttribute('data-theme','light');const lightAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();findings.push(...lightAxe.violations.map(v=>({path:'/review/',theme:'light',id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));
+ await page.goto('/folklore-ui/review/');await page.emulateMedia({reducedMotion:'reduce'});await page.getByRole('button',{name:'Build my review',exact:false}).click();await expect(page.locator('#review-output-title')).toBeFocused();await expect(page.locator('#review-output-title')).toBeInViewport();await page.getByRole('button',{name:'Switch color theme',exact:true}).click();await expect(page.locator('html')).toHaveAttribute('data-theme','light');const lightAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();findings.push(...lightAxe.violations.map(v=>({path:'/review/',theme:'light',id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));
  expect(findings).toEqual([]);
  await page.addInitScript(()=>{Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(new Error('blocked'))},configurable:true});});await page.goto('/folklore-ui/review/');await page.getByRole('button',{name:'Copy Codex brief',exact:true}).click();await expect(page.locator('[data-review-status]')).toContainText('Clipboard unavailable');await expect(page.locator('[data-review-brief]')).toBeVisible();
 });

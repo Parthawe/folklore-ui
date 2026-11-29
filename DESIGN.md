@@ -86,6 +86,8 @@ typography:
     fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
     fontSize: "13px"
     fontWeight: 500
+  review-display:
+    fontSize: "44px"
   review-task-title:
     fontSize: "26px"
     fontWeight: 600
@@ -224,3 +226,12 @@ The user requested Apple UI conventions alongside the Paper-inspired shell. Keep
 The inspector uses a two-choice segmented group. Left/Right and Home/End switch its existing pressed-button states without scrolling. Review tabs retain ARIA tab semantics and keyboard behavior, with equal-width segments, distinct selected surfaces, and 34px desktop/38px phone minimum heights. Search and fields use 8px corners, selected rows 6px, and the connected editor retains 12px corners. These are web adaptations informed by Apple HIG, not native controls.
 
 Sources: Apple HIG [Layout](https://developer.apple.com/design/human-interface-guidelines/layout), [Segmented controls](https://developer.apple.com/design/human-interface-guidelines/segmented-controls), and [Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars). The review library identifies these as platform guidance, distinct from WCAG requirements. Exported briefs preserve target-platform conventions and do not treat familiar controls as defects merely because they are common. Native material, font, and control guidance must be interpreted for the actual target platform.
+
+
+## Review workflow polish
+
+The review introduction now names the job directly and uses 44px desktop display type, 40px on phones. Each expanded risk leads with a 16px suggested change and the exact reported excerpt. Consequences, verification, preservation conditions, and source sit in a native disclosure. This keeps the action near the title without discarding its evidence. A per-finding copy button exports the selected finding with the task and inspection safeguards; full-plan copy and Markdown export remain available. Editing context disables all stale exports, including individual findings.
+
+Submitting a valid review on layouts up to 900px focuses the result heading and scrolls it into view immediately. Invalid submission keeps focus on the task field. The Risks tab label is compact enough to fit one line on phones. Existing ARIA tab navigation and copy failure recovery remain available.
+
+Search supports Down Arrow into the matching result list, Up/Down and Home/End to browse in result order, native Enter/Space activation, and Escape back to the search field. Focus changes scroll the result into its own rail; they do not activate a different specimen until the person chooses it. Anatomy’s instructional heading explicitly invites clicking a part. The desktop search, entire specimen, anatomy, and selected-part readout retain their viewport bounds.

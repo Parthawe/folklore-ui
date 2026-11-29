@@ -51,3 +51,11 @@ Validation passed: 15 unit tests, 10 browser tests, 40 catalog entries, skill me
 Adapted Apple HIG principles for layout, segmented controls, and toolbars to the existing web interface. The editorial identity retains Figtree; operational controls use the installed platform UI font. Inspector and review views have grouped selection surfaces, selected entries and anatomy use restrained blue, and primary review/copy actions use a distinct blue fill. No Apple font or symbol assets were added. Exported briefs explicitly preserve target-platform conventions. The source library and downloadable 1.2.1 skill now include 15 primary references.
 
 Verified desktop and phone renders through Chrome after the in-app browser could not capture screenshots. All 15 unit tests, 10 browser tests, and Astro checks passed. Browser coverage includes inspector arrow-key switching, both themes, review exports and recovery, all catalog routes, and no-scroll search/specimen/anatomy bounds at 1280×720 and 1440×900.
+
+## Review and search workflow polish — 28 November 2026
+
+The review now leads each finding with its suggested change and reported excerpt. Reasoning, verification, preservation conditions, and source remain available in a native disclosure. Individual findings can be copied with their task context and inspection safeguards. All copy actions are disabled when inputs change. The introduction names the job directly, uses 44px desktop display type, and the Risks tab fits on phones. Valid phone submissions focus and reveal the result immediately; invalid submissions retain task-field recovery.
+
+The specimen desk adds arrow-key result browsing, Home/End, and Escape back to search without activating a different specimen until the person chooses it. Anatomy’s instructional heading makes the click interaction explicit. The Paper-inspired identity and Apple-informed controls remain intact.
+
+Astro check and build passed; all 10 browser tests passed, including new keyboard, individual-copy, stale-state, and phone-focus assertions. Existing no-scroll geometry, all catalog routes, both themes, automated accessibility, and export recovery remain covered. Desktop and phone renders were inspected. The mechanical detector returned no findings.

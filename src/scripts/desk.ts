@@ -39,7 +39,18 @@ if(foundRoot){
  buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset.deskEntry!)));
  root.querySelectorAll<HTMLButtonElement>('[data-desk-example]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.deskExample!;input.focus();render(true);}));
  get('[data-desk-clear-query]').addEventListener('click',()=>{input.value='';render();input.focus({preventScroll:true});});
- input.addEventListener('keydown',e=>{if(e.key==='Escape'&&input.value){input.value='';render();}});
+ const visibleResults=()=>buttons.filter(button=>!button.hidden).sort((a,b)=>Number(a.style.order)-Number(b.style.order));
+ input.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&input.value){input.value='';render();}
+  else if(e.key==='ArrowDown'){const first=visibleResults()[0];if(first){e.preventDefault();first.focus({preventScroll:true});first.scrollIntoView({block:'nearest',inline:'nearest'});}}
+ });
+ buttons.forEach(button=>button.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){event.preventDefault();input.focus({preventScroll:true});return;}
+  if(!['ArrowDown','ArrowUp','Home','End'].includes(event.key))return;
+  event.preventDefault();const visible=visibleResults(),index=visible.indexOf(button);
+  const next=event.key==='Home'?0:event.key==='End'?visible.length-1:(index+(event.key==='ArrowDown'?1:-1)+visible.length)%visible.length;
+  visible[next]?.focus({preventScroll:true});visible[next]?.scrollIntoView({block:'nearest',inline:'nearest'});
+ }));
  input.addEventListener('input',()=>render(true));platform?.addEventListener('change',()=>render(true));
  get('[data-desk-clear]').addEventListener('click',()=>{input.value='';if(platform)platform.value='all';render();input.focus();});
  get('[data-desk-reset]').addEventListener('click',()=>{pendingPart=null;frame.src=frame.src;get('[data-desk-readout]').textContent='Example reset. Try the controls or inspect a part.';root.querySelectorAll('[data-desk-part]').forEach(b=>b.setAttribute('aria-pressed','false'));});
