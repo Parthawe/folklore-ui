@@ -66,4 +66,4 @@ Review advice must distinguish user-reported details, observed behavior, measure
 
 Explain the problem, resulting behavior, and verification. Include a screenshot for visible UI changes. List meaningful limitations. Do not claim unrun checks or invent user outcomes. Maintainers review the contribution before it becomes part of the project.
 
-Follow the [community guidelines](https://github.com/Parthawe/folklore-community/blob/main/CODE_OF_CONDUCT.md). Original work in this repository is MIT licensed; third-party materials retain their licenses.
+Follow the [community guidelines](CODE_OF_CONDUCT.md). Original work in this repository is MIT licensed; third-party materials retain their licenses.
