@@ -1,18 +1,42 @@
-![Folklore: a field guide to interfaces](docs/assets/folklore.svg)
-
 # Folklore
 
-A field guide to interfaces. Describe an element or visual style, learn its name and parts, and take a useful brief into your coding agent.
+Describe a UI detail. Get its name, inspect a working example, and take an implementation brief into Codex.
 
 [Try the specimen desk](https://parthawe.github.io/folklore-ui/) · [Review a design](https://parthawe.github.io/folklore-ui/review/) · [Get the skills](https://parthawe.github.io/folklore-ui/install/) · [Join the conversation](https://github.com/Parthawe/folklore-community/discussions)
 
 The initial catalog contains 20 web elements, 10 macOS elements, and 10 visual styles. The site and offline Codex skill are generated from one content source. No API key, database, or model service is required.
 
+[![Folklore’s searchable specimen desk with an active anatomy highlight](docs/assets/specimen-desk.jpg)](https://parthawe.github.io/folklore-ui/?entry=scrim&q=dark+layer+behind+popup)
+
 ## Try it in a minute
 
-Search **“dark layer behind popup”** on the specimen desk. Select **Scrim**, then click **Dim layer**, **Blur**, or **Dismiss area** in Anatomy to see what each part does.
+| Describe it | Find it | Try the interaction |
+| --- | --- | --- |
+| “dark layer behind popup” | [Scrim](https://parthawe.github.io/folklore-ui/?entry=scrim&q=dark+layer+behind+popup) | Click Dim layer, Blur, or Dismiss area in Anatomy. |
+| “tiny app icon by clock” | [Status item](https://parthawe.github.io/folklore-ui/?entry=status-item&q=tiny+app+icon+by+clock) | Inspect the status-item example and platform vocabulary. |
+| “gray shapes before content loads” | [Skeleton](https://parthawe.github.io/folklore-ui/?entry=skeleton&q=gray+shapes+before+content+loads) | Try its loading behavior and compare it with a spinner. |
 
-For a design review, describe the user’s task and screen. The local planner suggests changes and checks, with a brief to take into Codex alongside the real project. It matches English descriptions; it does not inspect screenshots or detect AI authorship.
+For a [design review](https://parthawe.github.io/folklore-ui/review/), describe the user’s task and screen. The local planner suggests changes and checks, with a brief to take into Codex alongside the real project. It matches English descriptions; it does not inspect screenshots or detect AI authorship.
+
+## Use it in Codex
+
+With a Codex version that supports plugins:
+
+```sh
+codex plugin marketplace add Parthawe/folklore-ui
+codex plugin add folklore@folklore-local
+```
+
+Start a new chat and try:
+
+```text
+Use $folklore to name the dark layer behind a popup, explain its parts,
+and help me implement it in this project.
+```
+
+The plugin includes `$folklore` for UI vocabulary and `$design-slop-audit` for evidence-based screen reviews. Prefer a manual install? [Download the current release](https://github.com/Parthawe/folklore-ui/releases/latest) or follow the [installation guide](https://parthawe.github.io/folklore-ui/install/).
+
+If Folklore helps you make something, [star the source repo](https://github.com/Parthawe/folklore-ui) to keep it handy. Share the thing you made in [Show and tell](https://github.com/Parthawe/folklore-community/discussions/categories/show-and-tell).
 
 ## Questions, ideas, and contributions
 

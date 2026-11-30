@@ -62,7 +62,8 @@ test('desktop/mobile fit, accessibility, downloads, and screenshots',async({page
  }
  await page.goto('/folklore-ui/');await expect(page.locator('.desk-frame-loading')).toBeHidden();await page.getByRole('button',{name:'Switch color theme'}).click();await expect(page.locator('html')).toHaveAttribute('data-theme','light');await page.screenshot({path:'artifacts/mobile-light.png'});await page.getByRole('button',{name:'Switch color theme'}).click();await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
  expect(findings).toEqual([]);
- for(const path of ['/downloads/folklore-plugin-1.2.1.zip','/downloads/folklore-skill-1.2.1.zip','/privacy/','/license/','/entries/dialog.md'])expect((await request.get(withBase(path))).ok()).toBeTruthy();
+ await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content','https://parthawe.github.io/folklore-ui/og.png');
+ for(const path of ['/og.png','/downloads/folklore-plugin-1.2.1.zip','/downloads/folklore-skill-1.2.1.zip','/privacy/','/license/','/entries/dialog.md'])expect((await request.get(withBase(path))).ok()).toBeTruthy();
 });
 
 test('desktop search, complete specimen, and anatomy fit in one viewport',async({page})=>{

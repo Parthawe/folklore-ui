@@ -11,7 +11,8 @@
     "release": "node scripts/package.mjs",
     "validate": "node scripts/validate.mjs",
     "test:browser": "playwright test",
-    "preview": "astro preview --host 127.0.0.1"
+    "preview": "astro preview --host 127.0.0.1",
+    "growth:metrics": "node scripts/github-metrics.mjs"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.0",
