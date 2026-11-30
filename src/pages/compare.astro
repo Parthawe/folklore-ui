@@ -2,5 +2,19 @@
 import {withBase} from '../lib/paths.mjs';
 import Layout from '../layouts/Layout.astro';
 import {catalog} from '../../content/catalog.mjs';
+import {comparisonPairs} from '../lib/comparison.mjs';
+import '../styles/comparison.css';
 ---
-<Layout title="Compare interface patterns — Folklore"><section class="compare-page" data-compare><h1>Similar shape.<br/>Different job.</h1><p>Put two patterns side by side. The behavior usually tells them apart.</p><div class="compare-controls"><label for="compare-a">First pattern<select id="compare-a">{catalog.map(e=><option value={e.id}>{e.name} ({e.platform})</option>)}</select></label><label for="compare-b">Compare with<select id="compare-b">{catalog.map(e=><option value={e.id}>{e.name} ({e.platform})</option>)}</select></label></div><p class="compare-warning" role="status" hidden>These are the same entry. Choose a different pattern to compare.</p><div class="compare-columns" aria-live="polite"><section class="compare-column"><h2>Loading first pattern…</h2><p>Getting the catalog.</p></section><section class="compare-column"><h2>Loading comparison…</h2><p>Getting the catalog.</p></section></div><noscript><p>Comparison needs JavaScript. <a href={withBase('/')}>Browse individual entries</a> for the same information.</p></noscript></section></Layout>
+<Layout title="Compare working interface patterns — Folklore" description="Try two live UI specimens side by side. Compare loading, modal, and edge-attached patterns, then copy a build brief or share the experiment."><section class="compare-page" data-compare>
+ <div class="compare-intro"><h1>Try the behavior.<br/><em>See the difference.</em></h1><p>Try two live patterns. Change their state, then take an idea into your project.</p></div>
+ <div class="compare-presets" role="group" aria-label="Suggested experiments">{comparisonPairs.map(pair=><button data-compare-pair={`${pair.a},${pair.b}`} aria-pressed="false">{pair.label}</button>)}</div>
+ <details class="compare-chooser"><summary>Choose another pair</summary><div class="compare-controls"><label for="compare-a">First pattern<select id="compare-a">{catalog.map(e=><option value={e.id}>{e.name} ({e.platform})</option>)}</select></label><label for="compare-b">Compare with<select id="compare-b">{catalog.map(e=><option value={e.id}>{e.name} ({e.platform})</option>)}</select></label></div></details>
+ <p class="compare-warning" role="status" hidden>These are the same entry. Choose a different pattern to compare.</p>
+ <p class="compare-explanation" data-compare-note></p>
+ <div class="compare-toolbar"><div class="compare-demo-actions" role="group" aria-label="Control both examples"><button data-compare-action="open" hidden>Open both examples</button><button data-compare-action="success" hidden>Finish both</button><button data-compare-action="failure" hidden>Fail both</button><button data-compare-action="reset" disabled>Reset examples</button></div><div class="compare-share-actions"><button data-compare-copy="link" disabled>Copy link</button><button data-compare-copy="brief" disabled>Copy build brief</button></div></div>
+ <p class="compare-action-status" role="status" data-compare-status></p>
+ <div data-compare-manual hidden><label for="compare-manual">Copy this text</label><textarea id="compare-manual" readonly rows="5"></textarea></div>
+ <p class="compare-scope" data-compare-scope>Examples are independent. A modal blocks only its own example. macOS specimens simulate native behavior in the browser.</p>
+ <div class="compare-columns"><section class="compare-column"><h2>Loading first pattern…</h2><p>Getting the catalog.</p></section><section class="compare-column"><h2>Loading comparison…</h2><p>Getting the catalog.</p></section></div>
+ <noscript><p>Comparison needs JavaScript. <a href={withBase('/')}>Browse individual entries</a> for the same information.</p></noscript>
+</section></Layout>

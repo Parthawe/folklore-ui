@@ -1,5 +1,6 @@
 import {withBase} from '../lib/paths.mjs';
 import {search} from '../lib/search.mjs';
+import {comparisonNote,comparisonBrief} from '../lib/comparison.mjs';
 import type {Entry} from '../lib/types';
 
 const $=<T extends Element=HTMLElement>(selector:string,root:ParentNode=document)=>root.querySelector<T>(selector);
@@ -53,13 +54,58 @@ if(catalogRoot){
 const compareRoot=$<HTMLElement>('[data-compare]');
 if(compareRoot){
  const a=$<HTMLSelectElement>('#compare-a')!,b=$<HTMLSelectElement>('#compare-b')!,params=new URLSearchParams(location.search);
- for(const [s,key,fallback] of [[a,'a','dialog'],[b,'b','popover']] as const){s.value=$$<HTMLOptionElement>('option',s).some(o=>o.value===params.get(key))?params.get(key)!:fallback;}
- let entries:Entry[]|null=null;
- function render(){if(!entries)return;const warning=$('.compare-warning')!;warning.hidden=a.value!==b.value;
-   [a,b].forEach((s,i)=>{const e=entries!.find(x=>x.id===s.value)!,col=$$<HTMLElement>('.compare-column')[i];col.replaceChildren();const add=(tag:string,text:string)=>{const el=document.createElement(tag);el.textContent=text;col.append(el);return el;};add('h2',e.name);add('p',e.description);add('h3',e.kind==='style'?'Defining signals':'Behavior');add('p',e.kind==='style'?(e.signals||[]).join(' · '):e.behavior);add('h3','Common mistakes');add('p',e.debug);if(e.api.length){add('h3','Platform vocabulary');e.api.forEach(api=>add('code',`${api.framework}: ${api.symbol}`));}add('h3','Terminology');add('p',`${e.platform} · ${e.status}`);const link=add('a',`Explore ${e.name}`) as HTMLAnchorElement;link.href=withBase(`/${e.kind==='style'?'styles':e.platform}/${e.id}/`);});
-   const url=new URL(location.href);url.searchParams.set('a',a.value);url.searchParams.set('b',b.value);history.replaceState(null,'',url);
+ for(const [select,key,fallback] of [[a,'a','skeleton'],[b,'b','spinner']] as const){select.value=$$<HTMLOptionElement>('option',select).some(option=>option.value===params.get(key))?params.get(key)!:fallback;}
+ const status=$<HTMLElement>('[data-compare-status]')!,actions=$$<HTMLButtonElement>('[data-compare-action]'),copies=$$<HTMLButtonElement>('[data-compare-copy]');
+ let entries:Entry[]|null=null,generation=0;
+ const chosen=()=>[a,b].map(select=>entries!.find(entry=>entry.id===select.value)!);
+ function render(){
+  if(!entries)return;const pair=chosen(),cycle=++generation;let pending=2,failed=false;
+  const warning=$('.compare-warning')!;warning.hidden=a.value!==b.value;status.textContent='';$<HTMLElement>('[data-compare-manual]')!.hidden=true;
+  $('[data-compare-note]')!.textContent=comparisonNote(a.value,b.value);
+  const loading=pair.every(entry=>['skeleton','spinner'].includes(entry.id));
+  const overlays=pair.every(entry=>['dialog','drawer','sheet','scrim','popover','mac-popover','mac-sheet'].includes(entry.id));
+  $('[data-compare-scope]')!.textContent=(overlays?'Examples are independent. A modal blocks only its own example.':'Try the shared controls or use each example separately.')+(pair.some(entry=>entry.platform==='macos')?' macOS examples are browser simulations.':'');
+  actions.forEach(button=>{button.hidden=button.dataset.compareAction==='open'?!overlays:['success','failure'].includes(button.dataset.compareAction!)?!loading:false;button.disabled=button.dataset.compareAction!=='reset';});
+  copies.forEach(button=>button.disabled=a.value===b.value);
+  $$<HTMLButtonElement>('[data-compare-pair]').forEach(button=>{const [first,second]=button.dataset.comparePair!.split(',');button.setAttribute('aria-pressed',String([a.value,b.value].includes(first)&&[a.value,b.value].includes(second)&&a.value!==b.value));});
+  pair.forEach((entry,index)=>{
+   const col=$$<HTMLElement>('.compare-column')[index];col.replaceChildren();
+   const add=(tag:string,text:string)=>{const el=document.createElement(tag);el.textContent=text;col.append(el);return el;};
+   add('h2',entry.name);add('p',entry.description);
+   const live=document.createElement('div');live.className='compare-live';
+   const frame=document.createElement('iframe');frame.src=withBase(`/specimens/${entry.id}/`);frame.title=`${entry.name} live comparison example`;frame.dataset.compareFrame=String(index);frame.loading='eager';
+   const waiting=document.createElement('div');waiting.className='compare-live-loading';waiting.textContent='Loading example…';waiting.setAttribute('aria-hidden','true');
+   frame.addEventListener('load',()=>{
+    if(cycle!==generation)return;
+    let ready=false;try{ready=Boolean(frame.contentDocument?.querySelector('.specimen'));}catch{}
+    waiting.hidden=ready;if(!ready){waiting.textContent='Example could not load.';failed=true;}
+    pending--;if(pending===0){actions.forEach(button=>button.disabled=button.dataset.compareAction==='reset'?false:failed);if(failed)status.textContent='An example could not load. Reset the examples to retry, or open a standalone example.';}
+   });
+   live.append(frame,waiting);col.append(live);
+   const links=document.createElement('div');links.className='compare-live-links';
+   const caption=document.createElement('span');caption.textContent=entry.platform==='macos'?'Browser simulation':'Interactive example';
+   const standalone=document.createElement('a');standalone.textContent='Open standalone';standalone.href=frame.src;standalone.target='_blank';standalone.rel='noopener';links.append(caption,standalone);col.append(links);
+   add('h3',entry.kind==='style'?'Defining signals':'Behavior');add('p',entry.kind==='style'?(entry.signals||[]).join(' · '):entry.behavior);
+   add('h3','Common mistakes');add('p',entry.debug);
+   if(entry.api.length){add('h3','Platform vocabulary');entry.api.forEach(api=>add('code',`${api.framework}: ${api.symbol}`));}
+   add('h3','Terminology');add('p',`${entry.platform} · ${entry.status}`);
+   const link=add('a',`Explore ${entry.name}`) as HTMLAnchorElement;link.href=withBase(`/${entry.kind==='style'?'styles':entry.platform}/${entry.id}/`);
+  });
+  const url=new URL(location.href);url.searchParams.set('a',a.value);url.searchParams.set('b',b.value);history.replaceState(null,'',url);
  }
- [a,b].forEach(s=>s.addEventListener('change',render));getCatalog().then(data=>{entries=data;render();}).catch(()=>{const e=$('.compare-warning')!;e.hidden=false;e.textContent='The catalog could not load. Reload to try again.';});
+ [a,b].forEach(select=>select.addEventListener('change',render));
+ $$<HTMLButtonElement>('[data-compare-pair]').forEach(button=>button.addEventListener('click',()=>{[a.value,b.value]=button.dataset.comparePair!.split(',');render();}));
+ actions.forEach(button=>button.addEventListener('click',()=>{
+  if(button.dataset.compareAction==='reset'){render();status.textContent='Both examples reset.';return;}
+  $$<HTMLIFrameElement>('[data-compare-frame]').forEach(frame=>frame.contentWindow?.postMessage({type:'folklore:demo-action',action:button.dataset.compareAction},location.origin));
+  status.textContent=button.dataset.compareAction==='success'?'Both examples show loaded content.':button.dataset.compareAction==='failure'?'Both examples show a failure state.':'Both examples opened. Try their controls and Escape.';
+ }));
+ copies.forEach(button=>button.addEventListener('click',async()=>{
+  if(!entries)return;const [first,second]=chosen(),text=button.dataset.compareCopy==='link'?location.href:comparisonBrief(first,second);
+  try{await navigator.clipboard.writeText(text);status.textContent=button.dataset.compareCopy==='link'?'Experiment link copied.':'Build brief copied. Paste it into Codex with your project.';}
+  catch{const manual=$<HTMLElement>('[data-compare-manual]')!,field=$<HTMLTextAreaElement>('#compare-manual')!;manual.hidden=false;field.value=text;field.focus();field.select();status.textContent='Clipboard unavailable. Copy the selected text below.';}
+ }));
+ getCatalog().then(data=>{entries=data;render();}).catch(()=>{const warning=$('.compare-warning')!;warning.hidden=false;warning.textContent='The catalog could not load. Reload to try again.';});
 }
 
 const demo=$<HTMLElement>('.entry-page .specimen, .specimen-host .specimen');
@@ -93,6 +139,12 @@ if(demo){
  const targets:Record<string,string[]>={dialog:['dialog','dialog h3','dialog button'],drawer:['dialog','[data-open]','dialog button'],sheet:['dialog','dialog h3','dialog button'],scrim:['.overlay-workspace','.overlay-workspace','dialog'],popover:['[data-open]','dialog','[data-open]'], 'mac-popover':['dialog','[data-open]','dialog button'], 'mac-sheet':['.overlay-workspace','dialog','dialog button'],tooltip:['.tip-trigger','[role=tooltip]'],'dropdown-menu':['[data-menu-trigger]','.action-menu','.action-menu button'],combobox:['input','.combo-options','.combo-options li'],'command-palette':['input','[role=listbox]','[data-command-open]'],tabs:['[role=tablist]','[role=tab]','[role=tabpanel]'],accordion:['summary','details p'],toast:['.sample-toast','[data-toast]'],'form-field':['label','input','#email-help'],'data-table':['thead th','tbody tr','[data-sort]'],pagination:['[aria-current=page]','[data-page]','[data-page-delta]'],breadcrumbs:['li a','ol','li[aria-current]'],skeleton:['.skeleton-image','[data-loading-area]'],spinner:['.spinner-mark','.loading-result'],carousel:['.carousel-image','[data-slide]','.slide-status'],'segmented-control':['legend','fieldset label','input:checked+span'],window:['.mac-titlebar','.traffic-lights','.mac-body'],toolbar:['.mac-titlebar>button','.mac-titlebar','.mac-titlebar>button'],sidebar:['aside button.selected','aside','.mac-body'],inspector:['.mac-document h3','input','.mac-inspector'],'menu-bar':['[role=menubar]','[role=menuitem]','kbd'],'status-item':['[data-status-trigger]','.status-pop','.status-menubar'],'dock-badge':['.dock-tile','.dock-count'],vibrancy:['aside','.mac-window','.mac-document'],minimalism:['.style-minimal','.style-minimal p','.style-minimal h3'],'flat-design':['.style-flat','.flat-art','.style-flat button'],skeuomorphism:['.notebook','.binding','.notebook button'],neumorphism:['.style-neumo','.soft-dial','.style-neumo button'],glassmorphism:['.glass-card','.glass-card','.glass-shape','.glass-card'],'web-brutalism':['.style-brutal','.style-brutal h3','.style-brutal button'],neobrutalism:['.style-neo>span','.style-neo','.style-neo button','.style-neo h3'],y2k:['.chrome-orbit','.style-y2k h3','.style-y2k'],'frutiger-aero':['.aero-hill','.aero-content button','.style-aero','.bubble'],'swiss-style':['.swiss-bottom','.swiss-circle','.swiss-title','.swiss-bottom']};
  $$<HTMLButtonElement>('[data-part]').forEach(button=>button.addEventListener('click',()=>{const n=Number(button.dataset.part);root.dataset.inspect=String(n);$$('[data-part]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));all('[data-highlighted]').forEach(el=>el.removeAttribute('data-highlighted'));root.querySelector('.specimen-highlight-label')?.remove();let target=q<HTMLElement>(targets[id]?.[n]||':scope');if(target&&((target instanceof HTMLDialogElement&&!target.open)||target.closest('dialog:not([open])'))){const d=target.closest('dialog') as HTMLDialogElement;d.show();}if(id==='dropdown-menu'&&n>0)q('.action-menu')!.classList.add('open');if(id==='combobox'&&n>0)q<HTMLInputElement>('input')!.focus();if(target){target.setAttribute('data-highlighted','');}const name=button.querySelector('strong')!.textContent!;const label=document.createElement('span');label.className='specimen-highlight-label';label.textContent=name;root.append(label);const readout=$('.part-readout');if(readout)readout.textContent=`${name} selected. ${button.querySelector('span>span')?.textContent||''}`;}));
  window.addEventListener('message',event=>{if(event.origin===location.origin&&event.source===parent&&event.data?.type==='folklore:inspect'&&Number.isInteger(event.data.part))$<HTMLButtonElement>(`[data-part="${event.data.part}"]`)?.click();});
+ window.addEventListener('message',event=>{
+  if(event.origin!==location.origin||event.source!==parent||event.data?.type!=='folklore:demo-action')return;
+  const action=event.data.action;
+  if(action==='open'&&dialog&&!dialog.open)q<HTMLButtonElement>('[data-open]')?.click();
+  if(['success','failure'].includes(action)&&['skeleton','spinner'].includes(id))q<HTMLButtonElement>(`[data-load="${action==='failure'?'error':'success'}"]`)?.click();
+ });
  if(document.body.classList.contains('specimen-host')&&new URLSearchParams(location.search).has('open'))q<HTMLButtonElement>('[data-open]')?.click();
  const params=new URLSearchParams(location.search);const partIndex=params.get('part');if(partIndex!==null)$<HTMLButtonElement>(`[data-part="${Number(partIndex)}"]`)?.click();
 }

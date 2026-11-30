@@ -235,3 +235,16 @@ The review introduction now names the job directly and uses 44px desktop display
 Submitting a valid review on layouts up to 900px focuses the result heading and scrolls it into view immediately. Invalid submission keeps focus on the task field. The Risks tab label is compact enough to fit one line on phones. Existing ARIA tab navigation and copy failure recovery remain available.
 
 Search supports Down Arrow into the matching result list, Up/Down and Home/End to browse in result order, native Enter/Space activation, and Escape back to the search field. Focus changes scroll the result into its own rail; they do not activate a different specimen until the person chooses it. Anatomy’s instructional heading explicitly invites clicking a part. The desktop search, entire specimen, anatomy, and selected-part readout retain their viewport bounds.
+
+
+## Working pattern comparison
+
+The `/compare/` extension keeps the Paper-inspired black, graphite and ivory shell, Figtree headings, and system UI operational controls. It adds two independent live specimen frames to the existing comparison content. Presets pair Skeleton / Spinner, Modal / Popover, and Drawer / Bottom sheet; a native select for each side exposes all forty catalog entries. Selected presets use the existing blue selection treatment. The build-brief action uses the established blue primary control.
+
+The comparison explains the selected pair before its shared controls. Loading pairs expose Finish both and Fail both; overlay pairs expose Open both examples. Reset reloads both specimens. Each column retains its description, behavior or defining signals, common mistakes, platform vocabulary, terminology, and links to the standalone specimen and full entry. A modal blocks only its own frame. Browser simulations are labelled, including a macOS notice when applicable.
+
+Desktop uses two columns, 44px introductory type, and 330px specimen frames. At widths up to 900px the introduction stacks and frames become 360px. At phone widths up to 700px the heading becomes 32px, preset choices scroll horizontally, and specimen columns stack with 330px frames. Shared state controls precede the examples; sharing, the custom pair chooser, and scope notes follow the columns. Phone controls have a 44px minimum height. These comparison-specific changes leave the existing specimen-desk viewport contract unchanged.
+
+Keep loading placeholders, frame-load failure and retry feedback, duplicate-entry warnings, disabled actions during loading, and clipboard recovery. Copy link preserves the selected pair in the URL; Copy build brief includes both entries and their source links. If clipboard access fails, reveal and select the text for manual copying. The no-JavaScript message links to individual entries.
+
+Finish review disposition: ship. The phone hierarchy finding was resolved by moving secondary controls below the specimens and reducing the heading. Final review captures: `artifacts/compare-desktop-final.jpg` (1280×900) and `artifacts/compare-phone-final.jpg` (390×844). This record covers the comparison extension only; it adds no global identity or token changes.

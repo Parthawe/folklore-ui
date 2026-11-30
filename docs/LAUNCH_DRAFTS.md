@@ -13,6 +13,17 @@ Code: https://github.com/Parthawe/folklore-ui
 
 What interface detail do you keep having to describe?
 
+## First experiment: Skeleton or Spinner?
+
+I made a small loading-state experiment in Folklore.
+
+Try a skeleton and a spinner side by side. Finish both, fail both, then reset them. A skeleton hints at the layout to come; a spinner signals waiting without promising that layout.
+
+Which would help someone understand your screen?
+
+Try it: https://parthawe.github.io/folklore-ui/compare/?a=skeleton&b=spinner
+Source: https://github.com/Parthawe/folklore-ui
+
 ## Longer design/developer post
 
 “The little thing next to the clock.” “The gray shapes before the page loads.” “That dark layer behind a popup.”

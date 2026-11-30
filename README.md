@@ -16,6 +16,8 @@ The initial catalog contains 20 web elements, 10 macOS elements, and 10 visual s
 | “tiny app icon by clock” | [Status item](https://parthawe.github.io/folklore-ui/?entry=status-item&q=tiny+app+icon+by+clock) | Inspect the status-item example and platform vocabulary. |
 | “gray shapes before content loads” | [Skeleton](https://parthawe.github.io/folklore-ui/?entry=skeleton&q=gray+shapes+before+content+loads) | Try its loading behavior and compare it with a spinner. |
 
+Try [Skeleton versus Spinner](https://parthawe.github.io/folklore-ui/compare/?a=skeleton&b=spinner) side by side. Finish, fail, and reset both working examples, then copy a build brief or share the experiment.
+
 For a [design review](https://parthawe.github.io/folklore-ui/review/), describe the user’s task and screen. The local planner suggests changes and checks, with a brief to take into Codex alongside the real project. It matches English descriptions; it does not inspect screenshots or detect AI authorship.
 
 ## Use it in Codex

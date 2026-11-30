@@ -19,7 +19,7 @@ test('desk search, platform filter, anatomy, and no-match recovery',async({page}
 
 test('saved collection persists, comparison changes, and copy works',async({page,context})=>{
  await context.grantPermissions(['clipboard-read','clipboard-write']);await page.goto('/folklore-ui/web/dialog/');await page.getByRole('button',{name:'Save entry',exact:true}).click();await page.reload();await expect(page.getByRole('button',{name:'Saved to collection'})).toBeVisible();await page.goto('/folklore-ui/saved/');await expect(page.locator('.entry-card:visible')).toHaveCount(1);await page.goto('/folklore-ui/web/dialog/');await page.getByRole('button',{name:'Saved to collection'}).click();await page.goto('/folklore-ui/saved/');await expect(page.getByText('Your collection starts here.')).toBeVisible();
- await page.goto('/folklore-ui/compare/?a=skeleton&b=spinner');await expect(page.locator('.compare-column').first().getByRole('heading',{name:'Skeleton',exact:true})).toBeVisible();await page.locator('#compare-b').selectOption('skeleton');await expect(page.locator('.compare-warning')).toBeVisible();await page.locator('#compare-b').selectOption('dialog');await expect(page.locator('.compare-column').nth(1).getByRole('heading',{name:'Modal dialog'})).toBeVisible();
+ await page.goto('/folklore-ui/compare/?a=skeleton&b=spinner');await expect(page.locator('.compare-column').first().getByRole('heading',{name:'Skeleton',exact:true})).toBeVisible();await page.getByText('Choose another pair',{exact:true}).click();await page.locator('#compare-b').selectOption('skeleton');await expect(page.locator('.compare-warning')).toBeVisible();await page.locator('#compare-b').selectOption('dialog');await expect(page.locator('.compare-column').nth(1).getByRole('heading',{name:'Modal dialog'})).toBeVisible();
  await page.goto('/folklore-ui/web/dialog/');await page.getByRole('button',{name:'Copy brief',exact:true}).click();await expect(page.getByRole('button',{name:'Copied',exact:true})).toBeVisible();expect(await page.evaluate(()=>navigator.clipboard.readText())).toContain('Implement a modal dialog');
  await page.getByRole('button',{name:'Copy Markdown'}).click();await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toContain('# Modal dialog');
 });
@@ -134,4 +134,22 @@ test('review pages fit desktop and phone, remain accessible, and recover from cl
  await page.goto('/folklore-ui/review/');await page.emulateMedia({reducedMotion:'reduce'});await page.getByRole('button',{name:'Build my review',exact:false}).click();await expect(page.locator('#review-output-title')).toBeFocused();await expect(page.locator('#review-output-title')).toBeInViewport();await page.getByRole('button',{name:'Switch color theme',exact:true}).click();await expect(page.locator('html')).toHaveAttribute('data-theme','light');const lightAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();findings.push(...lightAxe.violations.map(v=>({path:'/review/',theme:'light',id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));
  expect(findings).toEqual([]);
  await page.addInitScript(()=>{Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(new Error('blocked'))},configurable:true});});await page.goto('/folklore-ui/review/');await page.getByRole('button',{name:'Copy Codex brief',exact:true}).click();await expect(page.locator('[data-review-status]')).toContainText('Clipboard unavailable');await expect(page.locator('[data-review-brief]')).toBeVisible();
+});
+
+test('live comparisons share loading states, distinguish modality, and export a useful experiment',async({page,context})=>{
+ await context.grantPermissions(['clipboard-read','clipboard-write']);await page.goto('/folklore-ui/compare/');
+ const first=page.frameLocator('[data-compare-frame="0"]'),second=page.frameLocator('[data-compare-frame="1"]');
+ await expect(page.getByRole('button',{name:'Finish both',exact:true})).toBeEnabled();
+ await page.getByRole('button',{name:'Finish both',exact:true}).click();await expect(first.locator('.loading-result')).toHaveText('Content loaded.');await expect(second.locator('.loading-result')).toHaveText('Content loaded.');
+ await page.getByRole('button',{name:'Fail both',exact:true}).click();await expect(first.locator('.loading-result')).toContainText('Loading failed');await expect(second.locator('.loading-result')).toContainText('Loading failed');
+ expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze()).violations).toEqual([]);
+ await page.getByRole('button',{name:'Reset examples',exact:true}).click();await expect(first.locator('.skeleton-image')).toBeVisible();await expect(second.locator('.spinner-mark')).toBeVisible();
+ await page.getByRole('button',{name:'Modal / Popover',exact:true}).click();await expect(page.getByRole('button',{name:'Open both examples',exact:true})).toBeEnabled();await page.getByRole('button',{name:'Open both examples',exact:true}).click();
+ await expect(first.locator('dialog:modal')).toBeVisible();await expect(second.locator('dialog[open]')).toBeVisible();await expect(second.locator('dialog:modal')).toHaveCount(0);
+ await first.getByRole('button',{name:'Cancel',exact:true}).click();await expect(first.locator('dialog')).not.toBeVisible();
+ await page.getByRole('button',{name:'Copy link',exact:true}).click();await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toContain('a=dialog&b=popover');
+ await page.getByRole('button',{name:'Copy build brief',exact:true}).click();await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toContain('choose between Modal dialog and Popover');
+ await page.addInitScript(()=>{Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(new Error('blocked'))},configurable:true});});await page.reload();await page.getByRole('button',{name:'Copy link',exact:true}).click();await expect(page.locator('#compare-manual')).toBeVisible();await expect(page.locator('#compare-manual')).toHaveValue(/a=dialog&b=popover/);
+ await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(axe.violations).toEqual([]);
 });

@@ -35,6 +35,8 @@ For each experiment, make something worth trying before writing a launch post:
 - Ask for one useful response, such as a missing pattern or an example that fails. Reply to real questions and fix recurring friction.
 - Use one relevant community at a time, follow its posting rules, and disclose that you made the tool.
 
+The first concrete experiment is [Skeleton versus Spinner](https://parthawe.github.io/folklore-ui/compare/?a=skeleton&b=spinner): two working specimens with shared success, failure, and reset controls. Its shareable link and copyable build brief connect the demonstration to actual use.
+
 Start with two small, working examples in a week. Repeat only when there is something new to show. Share the artifact people can try, then explain what changed. Do not turn every commit into an announcement.
 
 ## Measure without adding website tracking
