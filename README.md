@@ -8,15 +8,25 @@ The initial catalog contains 20 web elements, 10 macOS elements, and 10 visual s
 
 [![Folklore’s searchable specimen desk with an active anatomy highlight](docs/assets/specimen-desk.jpg)](https://parthawe.github.io/folklore-ui/?entry=scrim&q=dark+layer+behind+popup)
 
-## Try it in a minute
+## Walkthrough: Choose a loading state for an order history
+
+Suppose customers open their order history to check what has shipped. The row layout is known before the data arrives, and the request can fail. Start there, then use Folklore to choose how the wait should look and behave.
+
+1. **Find the pattern.** In the [specimen desk](https://parthawe.github.io/folklore-ui/), search for `gray shapes before content loads`. Folklore opens **Skeleton**, a placeholder shaped like the content that will appear.
+2. **Try both wait states.** Open [Skeleton versus Spinner](https://parthawe.github.io/folklore-ui/compare/?a=skeleton&b=spinner). Use **Finish both**, **Fail both**, and **Reset examples** to see how each pattern handles the same request. The skeleton can reserve space for the expected rows. The spinner can signal an ongoing operation when the result’s shape is unknown.
+3. **Take the decision into your project.** Choose **Copy build brief** and paste it into the project’s issue or implementation notes. Add the task and the constraints from the real screen. For this example:
+
+   > Use a skeleton shaped like the order rows. Hide the placeholder shapes from assistive technology and announce that orders are loading. Show the actual rows on success, a clear empty state when there are no orders, or an error with a retry action when loading fails.
+
+4. **Check the result on the real screen.** Simulate a slow response, an empty result, and a failed request. Check that the layout stays steady when rows arrive, the loading status is announced, and Retry works with the keyboard.
+
+## More searches to try
 
 | Describe it | Find it | Try the interaction |
 | --- | --- | --- |
 | “dark layer behind popup” | [Scrim](https://parthawe.github.io/folklore-ui/?entry=scrim&q=dark+layer+behind+popup) | Click Dim layer, Blur, or Dismiss area in Anatomy. |
 | “tiny app icon by clock” | [Status item](https://parthawe.github.io/folklore-ui/?entry=status-item&q=tiny+app+icon+by+clock) | Inspect the status-item example and platform vocabulary. |
 | “gray shapes before content loads” | [Skeleton](https://parthawe.github.io/folklore-ui/?entry=skeleton&q=gray+shapes+before+content+loads) | Try its loading behavior and compare it with a spinner. |
-
-Try [Skeleton versus Spinner](https://parthawe.github.io/folklore-ui/compare/?a=skeleton&b=spinner) side by side. Finish, fail, and reset both working examples, then copy a build brief or share the experiment.
 
 For a [design review](https://parthawe.github.io/folklore-ui/review/), describe the user’s task and screen. The local planner suggests changes and checks, with a brief to take into Codex alongside the real project. It matches English descriptions; it does not inspect screenshots or detect AI authorship.
 
