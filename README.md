@@ -52,6 +52,8 @@ If Folklore helps you make something, [star the source repo](https://github.com/
 
 ## Questions, ideas, and contributions
 
+**Make a first contribution.** [Help a plain-language search find Scrim](https://github.com/Parthawe/folklore-ui/issues/1). It’s a small catalog and search-test change. [Fork Folklore](https://github.com/Parthawe/folklore-ui/fork) and use the [contribution guide](CONTRIBUTING.md) to run it locally and send a pull request. You can also browse [other first issues](https://github.com/Parthawe/folklore-ui/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+
 Use the [community repo](https://github.com/Parthawe/folklore-community) for questions, design conversations, and examples. You can describe a pattern without knowing its name.
 
 Report bugs, propose catalog entries, and suggest corrections through the [issue forms](https://github.com/Parthawe/folklore-ui/issues/new/choose). Code, catalog, and skill changes belong in this repository. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the file map, quality checks, and pull-request guidance.
